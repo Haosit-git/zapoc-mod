@@ -12,18 +12,28 @@ jobs:
 
       - name: Organize files
         run: |
+          shopt -s nullglob
           if [ ! -d src ]; then
             J=src/main/java/com/example/zapoc
             R=src/main/resources
             A=$R/assets/zapoc
-            mkdir -p $J $R/META-INF $A/lang $A/textures/gui $A/textures/item $A/models/item
-            mv ZombieApocalypse.java $J/
-            mv mods.toml $R/META-INF/
-            mv pack.mcmeta $R/
-            mv en_us.json uk_ua.json $A/lang/
-            mv scope.png $A/textures/gui/
-            mv *.png $A/textures/item/
-            mv *.json $A/models/item/
+            mkdir -p "$J" "$R/META-INF" "$A/lang" "$A/textures/gui" "$A/textures/item" "$A/models/item"
+
+            [ -f ZombieApocalypse.java ] && mv ZombieApocalypse.java "$J/"
+            [ -f mods.toml ] && mv mods.toml "$R/META-INF/"
+            [ -f pack.mcmeta ] && mv pack.mcmeta "$R/"
+
+            for f in en_us.json uk_ua.json; do
+              [ -f "$f" ] && mv "$f" "$A/lang/"
+            done
+
+            [ -f scope.png ] && mv scope.png "$A/textures/gui/"
+
+            pngs=(*.png)
+            [ ${#pngs[@]} -gt 0 ] && mv "${pngs[@]}" "$A/textures/item/"
+
+            jsons=(*.json)
+            [ ${#jsons[@]} -gt 0 ] && mv "${jsons[@]}" "$A/models/item/"
           fi
           find src -type f | sort
 
@@ -45,4 +55,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: zombie-apocalypse-mod
-          path: build/libs/*.jar
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+            !build/libs/*-javadoc.jar
