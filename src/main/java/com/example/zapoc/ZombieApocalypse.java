@@ -72,7 +72,7 @@ import net.minecraftforge.fml.network.NetworkRegistry;
 import net.minecraftforge.fml.network.simple.SimpleChannel;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.minecraftforge.fml.RegistryObject;
 import org.lwjgl.glfw.GLFW;
 
 import javax.annotation.Nullable;
@@ -457,7 +457,7 @@ public class ZombieApocalypse {
         private static void part(String name, ItemStack s, MatrixStack ms, IVertexBuilder vb, int light, int overlay) {
             Minecraft mc = Minecraft.getInstance();
             IBakedModel m = mc.getModelManager().getModel(new ResourceLocation(MODID, "item/" + name));
-            mc.getItemRenderer().renderModel(m, s, light, overlay, ms, vb);
+            mc.getItemRenderer().renderItem(s, ItemCameraTransforms.TransformType.NONE, light, overlay, ms, vb);
         }
     }
 
