@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[36,)"
+license="All rights reserved"
+
+[[mods]]
+modId="zapoc"
+version="${file.jarVersion}"
+displayName="Zombie Apocalypse"
+authors="you"
+description='''
+Zombie apocalypse: only zombies spawn, modular guns with visible attachments and aim-down-sights.
+'''
+
+[[dependencies.zapoc]]
+    modId="forge"
+    mandatory=true
+    versionRange="[36,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.zapoc]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.16.5]"
+    ordering="NONE"
+    side="BOTH"
