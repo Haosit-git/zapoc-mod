@@ -1,0 +1,12 @@
+{
+  "item.zapoc.rifle": "Rifle",
+  "item.zapoc.ammo": "Ammo",
+  "item.zapoc.wrench": "Wrench",
+  "item.zapoc.red_dot": "Red Dot Sight",
+  "item.zapoc.scope_x4": "4x Scope",
+  "item.zapoc.ext_mag": "Extended Magazine",
+  "item.zapoc.grip": "Vertical Grip",
+  "item.zapoc.suppressor": "Suppressor",
+  "key.zapoc.reload": "Reload",
+  "key.categories.zapoc": "Zombie Apocalypse"
+}

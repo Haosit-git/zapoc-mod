@@ -1,0 +1,12 @@
+{
+  "item.zapoc.rifle": "Гвинтівка",
+  "item.zapoc.ammo": "Патрони",
+  "item.zapoc.wrench": "Гайковий ключ",
+  "item.zapoc.red_dot": "Коліматорний приціл",
+  "item.zapoc.scope_x4": "Оптичний приціл 4x",
+  "item.zapoc.ext_mag": "Збільшена обойма",
+  "item.zapoc.grip": "Вертикальна рукоятка",
+  "item.zapoc.suppressor": "Глушник",
+  "key.zapoc.reload": "Перезарядка",
+  "key.categories.zapoc": "Зомбі-апокаліпсис"
+}
